@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahalakshmi N | 3D Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100c20;
+    color: white;
+    overflow-x: hidden;
+}
+
+.scene {
+    min-height: 100vh;
+    position: relative;
+    padding: 30px 8%;
+    overflow: hidden;
+    background:
+    radial-gradient(circle at 75% 40%, #493071 0%, transparent 35%),
+    radial-gradient(circle at 20% 80%, #35204e 0%, transparent 40%),
+    #100c20;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    color: #d9baff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #ddd1f7;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    perspective: 1000px;
+}
+
+.intro {
+    max-width: 580px;
+    z-index: 2;
+}
+
+.intro h3 {
+    color: #c9a5ff;
+    margin-bottom: 15px;
+}
+
+.intro h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    margin-bottom: 20px;
+}
+
+.intro h1 span {
+    color: #c49aff;
+}
+
+.intro p {
+    color: #c7bfd7;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: linear-gradient(120deg, #9d65ec, #6840ba);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 0 25px #8954cf66;
+}
+
+.orb {
+    width: 270px;
+    height: 270px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,
+    #f0d8ff, #a76ce8 30%, #57308f 65%, #21133e);
+    box-shadow: 0 0 55px #a66bff88,
+                inset -20px -25px 50px #160c32;
+    animation: float 5s ease-in-out infinite;
+    position: relative;
+}
+
+.orb::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 100px;
+    border: 2px solid #d8b5ff99;
+    border-radius: 50%;
+    top: 85px;
+    left: -40px;
+    transform: rotate(-25deg);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-25px) rotateY(15deg); }
+}
+
+section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 35px;
+    color: #d7baff;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #ffffff0c;
+    border: 1px solid #c49aff44;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 650px;
+    margin: 15px auto;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px #0004;
+    transition: transform .3s, border-color .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #c49aff;
+}
+
+.card p {
+    color: #d0c7df;
+    line-height: 1.8;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills span {
+    padding: 12px 20px;
+    background: #34234e;
+    border: 1px solid #9d72d9;
+    border-radius: 25px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #aaa;
+}
+
+@media(max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .orb {
+        width: 180px;
+        height: 180px;
+    }
+
+    .orb::before {
+        width: 230px;
+        left: -25px;
+        top: 50px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<nav>
+    <div class="logo">MAHA.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="intro">
+        <h3>HELLO, WORLD! ✨</h3>
+        <h1>I'm <span>Mahalakshmi</span></h1>
+        <h3>AI & Data Science Student</h3>
+        <p>
+        Exploring Artificial Intelligence, building creative
+        technology and turning innovative ideas into reality.
+        Welcome to my digital universe.
+        </p>
+        <a href="#projects" class="btn">Explore My Work ↗</a>
+    </div>
+
+    <div class="orb"></div>
+</div>
+
+</div>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+        I'm a B.Tech Artificial Intelligence and Data Science
+        student passionate about programming, research,
+        innovation and emerging technologies.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>My Skills</h2>
+    <div class="card skills">
+        <span>Python</span>
+        <span>C</span>
+        <span>Java</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>SQL</span>
+        <span>Machine Learning</span>
+        <span>AI</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>My Projects</h2>
+    <div class="card">
+        <h3>Otto Bot Robot</h3>
+        <p>A creative robotics project.</p>
+    </div>
+    <div class="card">
+        <h3>AI & Research</h3>
+        <p>Exploring AI applications and research innovation.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Let's Connect</h2>
+    <div class="card">
+        <p>Let's collaborate and build something amazing!</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Mahalakshmi N | Designed with creativity ✨
+</footer>
+
+</body>
+</html>
