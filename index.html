@@ -6,6 +6,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahalakshmi N | 3D Portfolio</title>
 
+/* CYBERPUNK NEON BACKGROUND */
+
+body {
+    background:
+        radial-gradient(ellipse at 20% 20%, #35105c 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #160b3d 0%, transparent 45%),
+        #080611;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle, #bd55ff55 1px, transparent 2px),
+        radial-gradient(circle, #7040ff44 2px, transparent 3px);
+    background-size: 65px 65px, 110px 110px;
+    animation: cyberParticles 18s linear infinite;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(
+        120deg,
+        transparent 35%,
+        #9b45ff12 50%,
+        transparent 65%
+    );
+    background-size: 200% 200%;
+    animation: electricGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes cyberParticles {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-130px);
+    }
+}
+
+@keyframes electricGlow {
+    from {
+        background-position: 0% 0%;
+    }
+    to {
+        background-position: 100% 100%;
+    }
+}
+
 <style>
 * {
     margin: 0;
