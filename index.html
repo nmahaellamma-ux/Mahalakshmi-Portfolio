@@ -6,27 +6,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahalakshmi N | 3D Portfolio</title>
 
-/* CYBERPUNK NEON BACKGROUND */
-
-body {
-    background:
-        radial-gradient(ellipse at 20% 20%, #35105c 0%, transparent 45%),
-        radial-gradient(ellipse at 80% 80%, #160b3d 0%, transparent 45%),
-        #080611;
-    background-attachment: fixed;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 20% 20%, #35105c, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #160b3d, transparent 45%),
+        #080611;
+    background-attachment: fixed;
+    position: relative;
+    isolation: isolate;
+}
+
+/* CYBERPUNK PARTICLES */
 body::before {
     content: "";
     position: fixed;
-    inset: -50%;
+    inset: 0;
     pointer-events: none;
     z-index: -1;
     background:
-        radial-gradient(circle, #bd55ff55 1px, transparent 2px),
-        radial-gradient(circle, #7040ff44 2px, transparent 3px);
+        radial-gradient(circle, #bd55ff88 1px, transparent 2px),
+        radial-gradient(circle, #7040ff66 2px, transparent 3px);
     background-size: 65px 65px, 110px 110px;
-    animation: cyberParticles 18s linear infinite;
+    animation: particles 18s linear infinite;
 }
 
 body::after {
@@ -35,57 +48,28 @@ body::after {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background: linear-gradient(
-        120deg,
-        transparent 35%,
-        #9b45ff12 50%,
-        transparent 65%
-    );
+    background: linear-gradient(120deg, transparent 35%, #9b45ff22 50%, transparent 65%);
     background-size: 200% 200%;
-    animation: electricGlow 8s ease-in-out infinite alternate;
+    animation: glow 8s ease-in-out infinite alternate;
 }
 
-@keyframes cyberParticles {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(-130px);
-    }
+@keyframes particles {
+    to { background-position: 0 -130px, 0 -220px; }
 }
 
-@keyframes electricGlow {
-    from {
-        background-position: 0% 0%;
-    }
-    to {
-        background-position: 100% 100%;
-    }
+@keyframes glow {
+    to { background-position: 100% 100%; }
 }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-</style>
-body {
-    font-family: Arial, sans-serif;
-    background: #100c20;
-    color: white;
-    overflow-x: hidden;
-}
-
+/* NAVIGATION */
 .scene {
     min-height: 100vh;
     position: relative;
     padding: 30px 8%;
     overflow: hidden;
     background:
-    radial-gradient(circle at 75% 40%, #493071 0%, transparent 35%),
-    radial-gradient(circle at 20% 80%, #35204e 0%, transparent 40%),
-    #100c20;
+        radial-gradient(circle at 75% 40%, #49307188, transparent 35%),
+        transparent;
 }
 
 nav {
@@ -100,6 +84,7 @@ nav {
     color: #d9baff;
     font-size: 25px;
     font-weight: bold;
+    text-shadow: 0 0 15px #bd55ff;
 }
 
 nav a {
@@ -107,8 +92,12 @@ nav a {
     text-decoration: none;
     margin-left: 22px;
     font-size: 14px;
+    transition: .3s;
 }
 
+nav a:hover { color: #e5aaff; text-shadow: 0 0 12px #bd55ff; }
+
+/* HERO */
 .hero {
     min-height: 80vh;
     display: flex;
@@ -121,6 +110,7 @@ nav a {
 .intro {
     max-width: 580px;
     z-index: 2;
+    animation: appear 1s ease both;
 }
 
 .intro h3 {
@@ -135,6 +125,7 @@ nav a {
 
 .intro h1 span {
     color: #c49aff;
+    text-shadow: 0 0 20px #a76ce8;
 }
 
 .intro p {
@@ -151,33 +142,15 @@ nav a {
     border-radius: 30px;
     text-decoration: none;
     box-shadow: 0 0 25px #8954cf66;
+    transition: .3s;
 }
 
-.orb {
-    width: 270px;
-    height: 270px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%,
-    #f0d8ff, #a76ce8 30%, #57308f 65%, #21133e);
-    box-shadow: 0 0 55px #a66bff88,
-                inset -20px -25px 50px #160c32;
-    animation: float 5s ease-in-out infinite;
-    position: relative;
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px #bd55ff;
 }
 
-.orb::before {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 100px;
-    border: 2px solid #d8b5ff99;
-    border-radius: 50%;
-    top: 85px;
-    left: -40px;
-    transform: rotate(-25deg);
-}
-
+/* PROFILE */
 .profile-container {
     width: 280px;
     height: 340px;
@@ -195,11 +168,9 @@ nav a {
     border-radius: 25px;
     border: 2px solid #d9baff;
     box-shadow: 0 0 35px #b77aff88;
-    transform: rotateY(-10deg);
     position: relative;
     z-index: 2;
 }
-
 
 .profile-orbit {
     position: absolute;
@@ -208,36 +179,37 @@ nav a {
     border: 2px solid #c49aff;
     border-radius: 50%;
     transform: rotate(-25deg);
-    box-shadow:
-        0 0 15px #a76ce8,
-        0 0 30px #a76ce8,
-        inset 0 0 15px #a76ce8;
+    box-shadow: 0 0 15px #a76ce8, 0 0 30px #a76ce8;
     animation: orbitSpin 6s linear infinite;
 }
 
 @keyframes orbitSpin {
-    from {
-        transform: rotate(-25deg) rotateY(0deg);
-    }
-    to {
-        transform: rotate(-25deg) rotateY(360deg);
-    }
+    from { transform: rotate(-25deg) rotateY(0deg); }
+    to { transform: rotate(-25deg) rotateY(360deg); }
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0) rotateY(0deg); }
-    50% { transform: translateY(-25px) rotateY(15deg); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
 }
 
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CONTENT SECTIONS */
 section {
     padding: 80px 8%;
     text-align: center;
+    position: relative;
 }
 
 section h2 {
     font-size: 35px;
     color: #d7baff;
     margin-bottom: 30px;
+    text-shadow: 0 0 15px #8954cf;
 }
 
 .card {
@@ -255,6 +227,7 @@ section h2 {
 .card:hover {
     transform: translateY(-10px) scale(1.02);
     border-color: #c49aff;
+    box-shadow: 0 0 25px #8954cf66;
 }
 
 .card p {
@@ -274,14 +247,22 @@ section h2 {
     background: #34234e;
     border: 1px solid #9d72d9;
     border-radius: 25px;
+    transition: .3s;
 }
 
+.skills span:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 18px #bd55ff;
+}
+
+/* FOOTER */
 footer {
     padding: 30px;
     text-align: center;
     color: #aaa;
 }
 
+/* MOBILE */
 @media(max-width: 700px) {
     .hero {
         flex-direction: column;
@@ -290,15 +271,8 @@ footer {
         padding-top: 70px;
     }
 
-    .orb {
-        width: 180px;
-        height: 180px;
-    }
-
-    .orb::before {
-        width: 230px;
-        left: -25px;
-        top: 50px;
+    .profile-container {
+        transform: scale(.85);
     }
 
     nav {
@@ -314,47 +288,44 @@ footer {
 </head>
 
 <body>
-
 <div class="scene">
+    <nav>
+        <div class="logo">MAHA.</div>
+        <div>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 
-<nav>
-    <div class="logo">MAHA.</div>
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <div class="hero">
+        <div class="intro">
+            <h3>HELLO, WORLD! ✨</h3>
+            <h1>I'm <span>Mahalakshmi</span></h1>
+            <h3>AI & Data Science Student</h3>
+            <p>
+                Exploring Artificial Intelligence, building creative
+                technology and turning innovative ideas into reality.
+                Welcome to my digital universe.
+            </p>
+            <a href="#projects" class="btn">Explore My Work ↗</a>
+        </div>
+
+        <div class="profile-container">
+            <div class="profile-orbit"></div>
+            <img src="profile.webp.png" alt="Mahalakshmi" class="profile-photo">
+        </div>
     </div>
-</nav>
-
-<div class="hero">
-    <div class="intro">
-        <h3>HELLO, WORLD! ✨</h3>
-        <h1>I'm <span>Mahalakshmi</span></h1>
-        <h3>AI & Data Science Student</h3>
-        <p>
-        Exploring Artificial Intelligence, building creative
-        technology and turning innovative ideas into reality.
-        Welcome to my digital universe.
-        </p>
-        <a href="#projects" class="btn">Explore My Work ↗</a>
-    </div>
-
-    <div class="profile-container">
-    <div class="profile-orbit"></div>
-    <img src="profile.png" alt="Mahalakshmi" class="profile-photo">
-</div>
-</div>
-
 </div>
 
 <section id="about">
     <h2>About Me</h2>
     <div class="card">
         <p>
-        I'm a B.Tech Artificial Intelligence and Data Science
-        student passionate about programming, research,
-        innovation and emerging technologies.
+            I'm a B.Tech Artificial Intelligence and Data Science
+            student passionate about programming, research,
+            innovation and emerging technologies.
         </p>
     </div>
 </section>
@@ -395,6 +366,5 @@ footer {
 <footer>
     © 2026 Mahalakshmi N | Designed with creativity ✨
 </footer>
-
 </body>
 </html>
