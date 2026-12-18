@@ -1,408 +1,740 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahalakshmi N | 3D Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090713">
+    <meta name="description" content="Mahalakshmi N - AI and Data Science Enthusiast, Researcher and Web Developer.">
+    <title>Mahalakshmi N | AI & Data Science Portfolio</title>
 
-<style>
-* 
-/* ===== CYBERPUNK ABOUT PAGE ===== */
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-.about-section {
-    position: relative;
-    overflow: hidden;
-    padding: 100px 8%;
-    background:
-        radial-gradient(ellipse at 10% 20%, #51127a55, transparent 45%),
-        radial-gradient(ellipse at 90% 80%, #35208055, transparent 45%);
-}
+        :root {
+            --bg: #090713;
+            --panel: #151024;
+            --purple: #b66cff;
+            --pink: #ed8cff;
+            --white: #f8f4ff;
+            --muted: #b9afca;
+            --border: rgba(190, 120, 255, 0.22);
+        }
 
-.about-section::before {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    top: 5%;
-    right: -150px;
-    border: 1px solid #b66aff44;
-    border-radius: 50%;
-    box-shadow: 0 0 50px #9e42ff33;
-    pointer-events: none;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-.about-heading {
-    text-align: left;
-    max-width: 950px;
-    margin: 0 auto 50px;
-    position: relative;
-}
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
 
-.about-label {
-    color: #C58BFF;
-    font-size: 13px;
-    letter-spacing: 5px;
-    margin-bottom: 18px;
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(139, 65, 255, .18), transparent 35%),
+                radial-gradient(circle at 85% 45%, rgba(210, 75, 255, .12), transparent 35%),
+                radial-gradient(circle at 50% 100%, rgba(80, 50, 180, .15), transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
 
-.about-heading h2 {
-    font-size: clamp(38px, 7vw, 75px);
-    line-height: 1.1;
-    color: white;
-    margin-bottom: 20px;
-    text-shadow: 0 0 25px #9e42ff66;
-}
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-.about-heading h2 span {
-    color: #C58BFF;
-}
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
 
-.about-heading p {
-    max-width: 650px;
-    color: #c9bddb;
-    font-size: 17px;
-    line-height: 1.8;
-}
+        /* NAVIGATION */
 
-.about-identity {
-    max-width: 950px;
-    margin: auto;
-    padding: 35px;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 30px;
-    align-items: center;
-    background: linear-gradient(135deg, #ffffff12, #9c4bff0b);
-    border: 1px solid #bd83ff55;
-    border-radius: 25px;
-    backdrop-filter: blur(18px);
-    box-shadow: 0 0 35px #8d38d522;
-}
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 7, 19, .88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
 
-.about-identity h3 {
-    font-size: 28px;
-    color: #e4c9ff;
-    margin-bottom: 15px;
-}
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
 
-.about-identity p {
-    color: #d2c7df;
-    line-height: 1.9;
-}
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
 
-.about-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
+        .logo span {
+            color: var(--purple);
+        }
 
-.about-tags span {
-    border: 1px solid #a86ae8;
-    background: #8e42c522;
-    color: #e1c5ff;
-    padding: 9px 15px;
-    border-radius: 25px;
-    font-size: 13px;
-}
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
 
-.about-grid {
-    max-width: 950px;
-    margin: 35px auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            transition: .3s;
+        }
 
-.about-card {
-    text-align: left;
-    padding: 28px;
-    min-height: 210px;
-    border-radius: 20px;
-    background: #ffffff0c;
-    border: 1px solid #a66be844;
-    backdrop-filter: blur(15px);
-    transition: .35s ease;
-}
+        .nav-links a:hover {
+            color: var(--pink);
+        }
 
-.about-card:hover {
-    transform: translateY(-8px);
-    border-color: #cb8cff;
-    box-shadow: 0 0 28px #a34aff33;
-}
+        /* HERO */
 
-.about-number {
-    color: #B879FF;
-    font-size: 13px;
-    letter-spacing: 3px;
-}
+        .hero {
+            min-height: 88vh;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 55px;
+            padding-top: 60px;
+            padding-bottom: 70px;
+        }
 
-.about-card h3 {
-    color: #e4c9ff;
-    font-size: 22px;
-    margin: 15px 0;
-}
+        .eyebrow {
+            color: var(--purple);
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
 
-.about-card p {
-    color: #c9bddb;
-    line-height: 1.8;
-    font-size: 14px;
-}
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.08;
+            margin-bottom: 18px;
+        }
 
-.about-vision {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 40px;
-    text-align: left;
-    border-left: 3px solid #bc75ff;
-    border-radius: 15px;
-    background: linear-gradient(90deg, #8f3bdc22, #ffffff05);
-    box-shadow: 0 0 25px #9e42ff22;
-}
+        .gradient-text {
+            background: linear-gradient(100deg, #c18aff, #f09bff, #9f7bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
-.about-vision h3 {
-    color: #d8aaff;
-    margin-bottom: 15px;
-    font-size: 25px;
-}
+        .hero-role {
+            color: #e1c8ff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
 
-.about-vision p {
-    color: #d2c7df;
-    line-height: 1.9;
-}
+        .hero-description {
+            color: var(--muted);
+            max-width: 570px;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
 
-.about-quote {
-    max-width: 950px;
-    margin: 50px auto 0;
-    text-align: center;
-    color: #e2c5ff;
-    font-size: clamp(20px, 4vw, 32px);
-    font-weight: bold;
-    line-height: 1.5;
-    text-shadow: 0 0 20px #a34aff77;
-}
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 7px;
+            background: linear-gradient(110deg, #9d54ef, #d66bff);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .3s;
+            box-shadow: 0 0 22px rgba(174, 91, 255, .25);
+        }
 
-@media(max-width: 700px) {
-    .about-section {
-        padding: 70px 6%;
-    }
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(174, 91, 255, .5);
+        }
 
-    .about-identity {
-        grid-template-columns: 1fr;
-        padding: 25px;
-    }
+        .button-outline {
+            background: transparent;
+            border: 1px solid var(--purple);
+            margin-left: 10px;
+            box-shadow: none;
+        }
 
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
+        .profile-wrap {
+            position: relative;
+            width: min(100%, 340px);
+            justify-self: center;
+            padding: 10px;
+            border: 1px solid rgba(196, 120, 255, .55);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #211435, #0c0916);
+            box-shadow: 0 0 45px rgba(168, 83, 255, .22);
+        }
 
-    .about-vision {
-        padding: 25px;
-    }
-}
+        .profile-photo {
+            display: block;
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 15px;
+            filter: grayscale(100%);
+        }
 
+        .photo-caption {
+            text-align: center;
+            color: #d9b9ff;
+            font-size: 11px;
+            letter-spacing: 3px;
+            padding: 13px 0 3px;
+        }
 
-</style>
+        /* COMMON SECTIONS */
+
+        section {
+            padding: 95px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-label {
+            color: var(--purple);
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 5vw, 46px);
+            margin-bottom: 16px;
+        }
+
+        .section-intro {
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        /* ABOUT */
+
+        .about-highlight {
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(157, 84, 239, .12), rgba(21, 16, 36, .85));
+            margin-bottom: 25px;
+        }
+
+        .about-highlight h3 {
+            color: #e4c5ff;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .about-highlight p,
+        .about-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            padding: 7px 14px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: #e2c5ff;
+            font-size: 11px;
+            background: rgba(170, 100, 255, .08);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .about-card,
+        .future-card {
+            background: rgba(21, 16, 36, .85);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 27px;
+            transition: .3s;
+        }
+
+        .about-card:hover,
+        .future-card:hover,
+        .skill-card:hover,
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple);
+            box-shadow: 0 10px 35px rgba(159, 91, 255, .13);
+        }
+
+        .about-card h3,
+        .future-card h3 {
+            color: #d9b5ff;
+            margin-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .future-card {
+            margin-top: 20px;
+            border-left: 3px solid var(--purple);
+        }
+
+        .quote {
+            text-align: center;
+            color: #e5bfff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            font-weight: 600;
+            margin-top: 45px;
+        }
+
+        /* SKILLS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .skill-card {
+            text-align: center;
+            padding: 22px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--panel);
+            color: #e7d5ff;
+            font-weight: 600;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .skill-card span {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        /* PROJECTS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 30px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .project-number {
+            color: var(--purple);
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .project-card h3 {
+            margin: 14px 0 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            padding: 50px 25px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: linear-gradient(130deg, rgba(142, 75, 224, .15), rgba(21, 16, 36, .8));
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 15px auto 25px;
+        }
+
+        .contact-email {
+            display: block;
+            color: #e4bfff;
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 25px 10px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--purple);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 760px) {
+            nav {
+                flex-direction: column;
+                padding: 16px 0;
+            }
+
+            .nav-links {
+                gap: 17px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+                padding-top: 55px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile-wrap {
+                width: min(85%, 300px);
+            }
+
+            .profile-photo {
+                height: 360px;
+            }
+
+            .about-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .about-highlight {
+                padding: 24px;
+            }
+
+            .button-outline {
+                margin: 12px 0 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
-<div class="scene">
-    <nav>
-        <div class="logo">MAHA.</div>
-        <div>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
 
-    <div class="hero">
-        
-<div class="intro">
-    <h3>HELLO, WORLD! ✨</h3>
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">MAHA<span>.</span></a>
 
-    <h1>I'm <span>Mahalakshmi</span></h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <h3>AI & Data Science Enthusiast | Researcher | Web Developer</h3>
+    <main>
 
-    <p>
-        Exploring the intersection of technology, creativity and
-        innovation. I love solving problems, building meaningful
-        solutions and continuously expanding my knowledge to make
-        an impact in the world of technology.
-    </p>
+        <!-- HOME -->
+        <section class="container hero" id="home">
 
-    <a href="#projects" class="btn">Explore My Work ↗</a>
-</div>
+            <div>
+                <p class="eyebrow">HELLO, WORLD! ✨</p>
 
+                <h1>I'm <span class="gradient-text">Mahalakshmi</span></h1>
 
-        <div class="profile-container">
-            <div class="profile-orbit"></div>
-            <img src="profilee.png" alt="Mahalakshmi" class="profile-photo">
-        </div>
-    </div>
-</div>
-    
-<section id="about">
-    <h2>About Me</h2>
+                <p class="hero-role">
+                    AI & Data Science Enthusiast | Researcher | Web Developer
+                </p>
 
-    
-<section id="about" class="about-section">
+                <p class="hero-description">
+                    Exploring the intersection of technology, creativity and innovation.
+                    I love solving problems, building meaningful solutions and continuously
+                    expanding my knowledge to make an impact in the world of technology.
+                </p>
 
-    <div class="about-heading">
-        <div class="about-label">ABOUT ME / 001</div>
-
-        <h2>
-            Beyond Code.<br>
-            <span>Beyond Limits.</span>
-        </h2>
-
-        <p>
-            A curious mind driven by technology, creativity and
-            the ambition to turn innovative ideas into meaningful
-            real-world solutions.
-        </p>
-    </div>
-
-    <div class="about-identity">
-
-        <div>
-            <h3>Hey, I'm Mahalakshmi N.</h3>
-
-            <p>
-                I'm an Artificial Intelligence and Data Science
-                student from Chennai, India. I'm passionate about
-                exploring emerging technologies, driving innovation
-                and solving real-world problems.
-            </p>
-
-            <div class="about-tags">
-                <span>AI Enthusiast</span>
-                <span>Researcher</span>
-                <span>Web Developer</span>
-                <span>Innovator</span>
+                <a href="#projects" class="button">Explore My Work ↗</a>
+                <a href="#contact" class="button button-outline">Let's Connect</a>
             </div>
-        </div>
 
-        <div>
-            <h3>My Approach</h3>
-            <p>
-                I enjoy learning new technologies, experimenting
-                with ideas and transforming concepts into practical
-                solutions. I believe that curiosity and consistency
-                are powerful tools for growth.
-            </p>
-        </div>
+            <div class="profile-wrap">
+                <img
+                    src="profile.png"
+                    alt="Portrait of Mahalakshmi"
+                    class="profile-photo"
+                >
+                <p class="photo-caption">INNOVATE · CREATE · INSPIRE</p>
+            </div>
 
-    </div>
+        </section>
 
-    <div class="about-grid">
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
 
-        <div class="about-card">
-            <div class="about-number">01 / EXPLORATION</div>
-            <h3>What I Explore</h3>
-            <p>
-                My interests include Artificial Intelligence,
-                Machine Learning, Data Science, Web Development,
-                Robotics and Automation. I enjoy discovering how
-                technology can create smarter solutions.
-            </p>
-        </div>
+                <p class="section-label">01 / ABOUT ME</p>
+                <h2 class="section-title">Beyond Code.<br><span class="gradient-text">Beyond Limits.</span></h2>
 
-        <div class="about-card">
-            <div class="about-number">02 / EXPERIENCE</div>
-            <h3>What I Create</h3>
-            <p>
-                Through freelance technical writing, research
-                paper writing, editing and web development,
-                I combine technical knowledge, creativity
-                and analytical thinking.
-            </p>
-        </div>
+                <p class="section-intro">
+                    A curious mind, an ambitious vision and a passion for turning
+                    ideas into meaningful technology.
+                </p>
 
-        <div class="about-card">
-            <div class="about-number">03 / LEADERSHIP</div>
-            <h3>Beyond Technology</h3>
-            <p>
-                Volleyball is an important part of my journey.
-                As a former team captain, I developed discipline,
-                confidence, leadership, communication and teamwork.
-            </p>
-        </div>
+                <div class="about-highlight">
+                    <h3>Hey, I'm Mahalakshmi N.</h3>
 
-        <div class="about-card">
-            <div class="about-number">04 / GROWTH</div>
-            <h3>Always Learning</h3>
-            <p>
-                I continuously expand my knowledge through
-                professional courses, certifications, hands-on
-                projects and independent learning.
-            </p>
-        </div>
+                    <p>
+                        I'm an Artificial Intelligence and Data Science student from
+                        Chennai, India, passionate about exploring technology, driving
+                        innovation and solving real-world problems.
+                    </p>
 
-    </div>
+                    <div class="tags">
+                        <span class="tag">AI Enthusiast</span>
+                        <span class="tag">Researcher</span>
+                        <span class="tag">Web Developer</span>
+                        <span class="tag">Innovator</span>
+                    </div>
+                </div>
 
-    <div class="about-vision">
-        <div class="about-number">05 / THE FUTURE</div>
+                <div class="about-grid">
 
-        <h3>My Global Vision</h3>
+                    <div class="about-card">
+                        <h3>01 / What I Explore</h3>
+                        <p>
+                            I am interested in Artificial Intelligence, Machine Learning,
+                            Data Science, Web Development, Robotics and Automation.
+                            I enjoy discovering how technology can solve everyday challenges.
+                        </p>
+                    </div>
 
+                    <div class="about-card">
+                        <h3>02 / What I Create</h3>
+                        <p>
+                            Through freelance technical writing, research paper writing,
+                            editing and web development, I continue building my knowledge,
+                            creativity and analytical thinking.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>03 / Beyond Technology</h3>
+                        <p>
+                            Volleyball is an important part of my journey. As a former
+                            team captain, I have developed discipline, confidence,
+                            leadership, communication and teamwork.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>04 / Always Learning</h3>
+                        <p>
+                            I continuously expand my knowledge through professional
+                            courses, certifications, practical projects and research.
+                            I believe that curiosity and consistency create growth.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="future-card">
+                    <p class="section-label">05 / THE FUTURE</p>
+                    <h3>My Global Vision</h3>
+                    <p>
+                        My long-term ambition is to build an international career,
+                        particularly in Luxembourg or Canada, contribute to impactful
+                        technological innovations and eventually establish my own
+                        technology venture.
+                    </p>
+                </div>
+
+                <p class="quote">
+                    "Think beyond boundaries.<br>
+                    Learn without limits. Build with purpose."
+                </p>
+
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+
+                <p class="section-label">02 / MY EXPERTISE</p>
+                <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+
+                <p class="section-intro">
+                    Technologies and tools I explore, practice and use to bring ideas to life.
+                </p>
+
+                <div class="skills-grid">
+                    <div class="skill-card"><span>🐍</span>Python</div>
+                    <div class="skill-card"><span>⚙️</span>C</div>
+                    <div class="skill-card"><span>☕</span>Java</div>
+                    <div class="skill-card"><span>🌐</span>HTML</div>
+                    <div class="skill-card"><span>🎨</span>CSS</div>
+                    <div class="skill-card"><span>🗄️</span>SQL</div>
+                    <div class="skill-card"><span>🧠</span>Machine Learning</div>
+                    <div class="skill-card"><span>✨</span>Artificial Intelligence</div>
+                    <div class="skill-card"><span>📊</span>Data Science</div>
+                    <div class="skill-card"><span>🤖</span>Robotics</div>
+                    <div class="skill-card"><span>📈</span>Excel</div>
+                    <div class="skill-card"><span>🔧</span>Git & GitHub</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+
+                <p class="section-label">03 / WHAT I'VE BUILT</p>
+                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+
+                <p class="section-intro">
+                    A selection of projects and research interests from my learning journey.
+                </p>
+
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <span class="project-number">PROJECT 01</span>
+                        <h3>Otto Bot Robot</h3>
+                        <p>
+                            A creative robotics project: a compact desk robot designed
+                            to control home switches and entertain through singing and dancing.
+                        </p>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-number">RESEARCH 02</span>
+                        <h3>AI & Research</h3>
+                        <p>
+                            Exploring AI applications and research innovation, including
+                            a web-based mental health assessment framework using
+                            Natural Language Processing.
+                        </p>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-number">PROJECT 03</span>
+                        <h3>Web Development</h3>
+                        <p>
+                            Building responsive web experiences while learning
+                            frontend technologies and creative digital design.
+                        </p>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-number">INTEREST 04</span>
+                        <h3>Intelligent Systems</h3>
+                        <p>
+                            Exploring machine learning, automation and intelligent
+                            systems to understand and solve practical problems.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+
+                <div class="contact-box">
+                    <p class="section-label">04 / GET IN TOUCH</p>
+
+                    <h2 class="section-title">
+                        Let's <span class="gradient-text">Connect</span>
+                    </h2>
+
+                    <p>
+                        Interested in technology, research or collaboration?
+                        Let's connect and build something meaningful!
+                    </p>
+
+                    <!-- Replace this email with your professional email -->
+                    <a class="contact-email" href="mailto:your-email@example.com">
+                        your-email@example.com
+                    </a>
+
+                    <!-- Replace # with your actual profile links -->
+                    <a class="button" href="https://github.com/nmahaellamma-ux" target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                    <a class="button button-outline" href="https://www.linkedin.com/in/mahalakshmi-n-67a188/" target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
         <p>
-            My long-term ambition is to build an international
-            career, particularly in Luxembourg or Canada,
-            contribute to impactful technological innovations
-            and eventually establish my own technology venture.
-            I want to keep growing, explore opportunities
-            across borders and create technology that matters.
+            © 2026 Mahalakshmi N | Designed with creativity
+            <span>✦</span>
         </p>
-    </div>
-
-    <div class="about-quote">
-        "Think beyond boundaries.<br>
-        Learn without limits. Build with purpose."
-    </div>
-
-</section>
-
-
-<section id="skills">
-    <h2>My Skills</h2>
-    <div class="card skills">
-        <span>Python</span>
-        <span>C</span>
-        <span>Java</span>
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>SQL</span>
-        <span>Machine Learning</span>
-        <span>AI</span>
-    </div>
-</section>
-
-<section id="projects">
-    <h2>My Projects</h2>
-    <div class="card">
-        <h3>Otto Bot Robot</h3>
-        <p>A creative robotics project.</p>
-    </div>
-    <div class="card">
-        <h3>AI & Research</h3>
-        <p>Exploring AI applications and research innovation.</p>
-    </div>
-</section>
-
-<section id="contact">
-    <h2>Let's Connect</h2>
-    <div class="card">
-        <p>Let's collaborate and build something amazing!</p>
-    </div>
-</section>
-
-<footer>
-    © 2026 Mahalakshmi N | Designed with creativity ✨
-</footer>
+    </footer>
 
 </body>
 </html>
