@@ -121,6 +121,38 @@ nav a {
     transform: rotate(-25deg);
 }
 
+.profile-container {
+    width: 280px;
+    height: 340px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float 5s ease-in-out infinite;
+}
+
+.profile-photo {
+    width: 230px;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 2px solid #d9baff;
+    box-shadow: 0 0 35px #b77aff88;
+    transform: rotateY(-10deg);
+    position: relative;
+    z-index: 2;
+}
+
+.profile-orbit {
+    position: absolute;
+    width: 310px;
+    height: 100px;
+    border: 2px solid #c49aff;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    box-shadow: 0 0 15px #a76ce8;
+}
+
 @keyframes float {
     0%, 100% { transform: translateY(0) rotateY(0deg); }
     50% { transform: translateY(-25px) rotateY(15deg); }
@@ -237,7 +269,10 @@ footer {
         <a href="#projects" class="btn">Explore My Work ↗</a>
     </div>
 
-    <div class="orb"></div>
+    <div class="profile-container">
+    <div class="profile-orbit"></div>
+    <img src="profile.webp" alt="Mahalakshmi" class="profile-photo">
+</div>
 </div>
 
 </div>
